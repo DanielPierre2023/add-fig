@@ -3,91 +3,91 @@ resolver = "3"
 members = ["crates/*", "apps/*", "xtask"]
 # The plugin SDK and examples build for wasm32 in a workspace of their own (`cargo xtask plugins`).
 exclude = ["plugins"]
-# default-members = ["crates/*", "apps/figcraft", "apps/figcraft-cli", "xtask"]
+# default-members = ["crates/*", "apps/add-fig", "apps/add-fig-cli", "xtask"]
 
 [workspace.package]
 version = "0.18.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
-repository = "https://github.com/storytold/figcraft"
+repository = "https://github.com/DanielPierre2023/add-fig"
 
 [workspace.dependencies]
-craft-xml = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-svg = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false, features = ["tree"] }
-craft-vectordrawable = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-pdf = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-xml = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-svg = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false, features = ["tree"] }
+craft-vectordrawable = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-pdf = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 # internal
-figcraft-geom = { path = "crates/geom" }
-figcraft-color = { path = "crates/color" }
-figcraft-doc = { path = "crates/doc" }
-figcraft-layout = { path = "crates/layout" }
-figcraft-text = { path = "crates/text" }
-figcraft-pathops = { path = "crates/pathops" }
-figcraft-render = { path = "crates/render" }
-figcraft-svg = { path = "crates/svg" }
-figcraft-pdf = { path = "crates/pdf" }
-figcraft-vectordrawable = { path = "crates/vectordrawable" }
-figcraft-format = { path = "crates/format" }
-figcraft-tools = { path = "crates/tools" }
-figcraft-collab = { path = "crates/collab" }
-figcraft-engine = { path = "crates/engine" }
-figcraft-ui-egui = { path = "crates/ui-egui" }
-figcraft-mcp = { path = "crates/mcp" }
-figcraft-collab-net = { path = "crates/collab-net" }
-figcraft-plugin = { path = "crates/plugin" }
+add-fig-geom = { path = "crates/geom" }
+add-fig-color = { path = "crates/color" }
+add-fig-doc = { path = "crates/doc" }
+add-fig-layout = { path = "crates/layout" }
+add-fig-text = { path = "crates/text" }
+add-fig-pathops = { path = "crates/pathops" }
+add-fig-render = { path = "crates/render" }
+add-fig-svg = { path = "crates/svg" }
+add-fig-pdf = { path = "crates/pdf" }
+add-fig-vectordrawable = { path = "crates/vectordrawable" }
+add-fig-format = { path = "crates/format" }
+add-fig-tools = { path = "crates/tools" }
+add-fig-collab = { path = "crates/collab" }
+add-fig-engine = { path = "crates/engine" }
+add-fig-ui-egui = { path = "crates/ui-egui" }
+add-fig-mcp = { path = "crates/mcp" }
+add-fig-collab-net = { path = "crates/collab-net" }
+add-fig-plugin = { path = "crates/plugin" }
 
 # Keep every craft-libs crate on one rev.
 # Which paths stored in a document may be followed (craft-libs).
-craft-docpath = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-docpath = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 # Who draws the window frame on Linux — the compositor or the app — so every Craft app shows the
-# same native titlebar per desktop (craft-libs). FigCraft reads the probe result and maps it to its
+# same native titlebar per desktop (craft-libs). ADD Fig reads the probe result and maps it to its
 # own `TitleBar`; the UI runtime takes its window system from here too.
-craft-window = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-window = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 # craft-update: app-specific pretend versions apply to startup and manual checks.
-craft-update = { git = "https://github.com/storytold/craft-libs", version = "=0.1.0", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", features = ["ui"] }
+craft-update = { git = "https://github.com/DanielPierre2023/craft-libs", version = "=0.1.0", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", features = ["ui"] }
 # The suite's font store: exact lookup of a missing font in the pinned Google Fonts and Noto
 # indexes, and checksum-verified installs into the one folder every Craft app reads (craft-libs).
-craft-font-store = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-font-catalog = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-# The UI runtime FigCraft's egui UI is hosted by (`crates/ui-egui/src/framework.rs`) and the
+craft-font-store = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-font-catalog = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+# The UI runtime ADD Fig's egui UI is hosted by (`crates/ui-egui/src/framework.rs`) and the
 # framework dialogs on it (craft-libs): who the app is to those dialogs, the runtime's key
 # bindings, the theme mode and the interface direction.
-craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-host = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-ui = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-host = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-keymap = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-theme = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-i18n = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 # The macOS app menu whose Quit (⌘Q) asks the app before quitting, like the window's close button
 # (craft-libs; the menu it replaces quits straight through `terminate:` and loses unsaved work).
-craft-menu = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-menu = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 # Where the settings live: the suite's folder rules, portable mode included (craft-libs).
-craft-settings = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-settings = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 
 # Penpot export container only; JSON values cross this boundary, not shared model types.
-craft-penpot = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-penpot = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 
 # The design-file formats (craft-libs): the .fig container and its kiwi encoding, the mapping of
 # a .fig message onto the REST file JSON, and that JSON's shared helpers.
-craft-sketch = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-zip = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-fig = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-figcraft-format = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-figma-rest = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-jpeg = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-image-codecs = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-sketch = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-zip = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-fig = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-figcraft-format = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-figma-rest = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-jpeg = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-image-codecs = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 # Camera raw files (craft-libs): the container decoders, and the shared develop stages that turn
 # sensor data into a picture (demosaic, white balance, colour matrices, tone).
-craft-raw = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-develop = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-color-transform = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-geom = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-gif = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", features = ["frames"] }
+craft-raw = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-develop = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-color-transform = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-geom = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-gif = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", features = ["frames"] }
 
 # foundation
 kurbo = { version = "0.13", features = ["serde"] }
 thiserror = "2"
-# Command-line parsing for figcraft-cli (craft-contrib RFC-0012: clap derive, as photocraft does).
+# Command-line parsing for add-fig-cli (craft-contrib RFC-0012: clap derive, as photocraft does).
 clap = { version = "4", features = ["derive", "env"] }
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
@@ -114,7 +114,7 @@ unicode-bidi = "0.3"
 unicode-segmentation = "1.13"
 # Line breaks between the words of Thai, Lao, Khmer and Burmese, which are written without spaces
 # (#1219): ICU4X's line segmenter with its compiled data (pure Rust, Unicode-3.0 like the icu_*
-# crates already in the lock, whose version it matches). figcraft-text picks the dictionaries, or
+# crates already in the lock, whose version it matches). add-fig-text picks the dictionaries, or
 # in the browser the smaller LSTM models.
 icu_segmenter = { version = "2.3", default-features = false, features = ["compiled_data"] }
 # Code export: layer names transliterated into ASCII identifiers (pure Rust data tables, zero
@@ -155,7 +155,7 @@ dbg_macro = "warn"
 # Style lints from newer toolchains that fight index-heavy pixel code.
 needless_range_loop = "allow"
 chunks_exact_to_as_chunks = "allow"
-# FigCraft never crashes: shipped code returns `Result`/`Option` instead of panicking (see
+# ADD Fig never crashes: shipped code returns `Result`/`Option` instead of panicking (see
 # AGENTS.md › Never crash). Tests may unwrap (clippy.toml).
 unwrap_used = "deny"
 expect_used = "deny"
@@ -178,7 +178,7 @@ debug = false
 lto = "thin"
 codegen-units = 4
 
-# The browser build only (apps/figcraft-web/index.html: data-cargo-profile). Optimised for size:
+# The browser build only (apps/add-fig-web/index.html: data-cargo-profile). Optimised for size:
 # packaging/web/package.sh fails a .wasm over 24 MiB (Cloudflare's per-file cap is 25 MiB).
 # wasm32-unknown-unknown always aborts on panic, so panic = "abort" changes nothing there.
 [profile.web-release]
@@ -197,7 +197,7 @@ panic = "abort"
 opt-level = 3
 [profile.web-release.package.tiny-skia-path]
 opt-level = 3
-[profile.web-release.package.figcraft-render]
+[profile.web-release.package.add-fig-render]
 opt-level = 3
 
 # Keep the complete egui family and native event bridge on reviewed fork commits.
@@ -220,4 +220,4 @@ winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457
 
 # craft-libs' vendored krilla 0.8.2: decoded PNGs are capped at 1 GiB and reserved fallibly, and a
 # panic while drawing unwinds without aborting.
-krilla = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+krilla = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }

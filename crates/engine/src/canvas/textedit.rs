@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 use std::sync::{LazyLock, Mutex};
 
-use figcraft_doc::{Document, ImageData, ListStyle, NodeId, NodeKind, TextData};
+use add_fig_doc::{Document, ImageData, ListStyle, NodeId, NodeKind, TextData};
 
 use crate::{EngineError, Preedit, Result, Session, TextEdit};
 
@@ -433,7 +433,7 @@ fn tab_stops(doc: &Document, from: NodeId) -> Vec<NodeId> {
     let chain: Vec<NodeId> = std::iter::once(from).chain(doc.ancestors(from)).collect();
     let Some(page_at) = chain.iter().position(|c| doc.node(*c).is_some_and(|n| n.is_page())) else { return vec![from] };
     let top = chain.get(..page_at).and_then(|below| below.iter().rev().copied().find(|c| !is_section(c)));
-    let stop = |n: &figcraft_doc::Node| n.visible && !n.locked && n.board.is_none();
+    let stop = |n: &add_fig_doc::Node| n.visible && !n.locked && n.board.is_none();
     let mut out = Vec::new();
     match top {
         Some(top) if top != from => {
@@ -467,11 +467,11 @@ fn tab_stops(doc: &Document, from: NodeId) -> Vec<NodeId> {
 /// two overlap vertically by more than nothing and by at least half the height of the shorter one,
 /// else it starts the next row. Layers without bounds are left out.
 fn reading_order(doc: &Document, ids: Vec<NodeId>) -> Vec<NodeId> {
-    let mut boxes: Vec<(NodeId, figcraft_geom::Rect)> = ids.into_iter().filter_map(|i| Some((i, doc.world_bounds(i)?))).collect();
+    let mut boxes: Vec<(NodeId, add_fig_geom::Rect)> = ids.into_iter().filter_map(|i| Some((i, doc.world_bounds(i)?))).collect();
     boxes.sort_by(|a, b| a.1.y0.total_cmp(&b.1.y0).then(a.1.x0.total_cmp(&b.1.x0)));
-    let mut rows: Vec<Vec<(NodeId, figcraft_geom::Rect)>> = Vec::new();
+    let mut rows: Vec<Vec<(NodeId, add_fig_geom::Rect)>> = Vec::new();
     for (id, b) in boxes {
-        let joins = |row: &Vec<(NodeId, figcraft_geom::Rect)>| {
+        let joins = |row: &Vec<(NodeId, add_fig_geom::Rect)>| {
             row.first().is_some_and(|(_, a)| {
                 let overlap = a.y1.min(b.y1) - a.y0.max(b.y0);
                 overlap > 0.0 && overlap >= 0.5 * a.height().min(b.height())
@@ -565,7 +565,7 @@ pub fn key(s: &mut Session, key: &str, shift: bool, word: bool, line: bool) -> R
     // In a code block Tab types two spaces and Enter keeps the line's indent.
     if matches!(key, "Tab" | "Enter") && !word && !line && in_code(s) {
         if key == "Tab" {
-            return if shift { Ok(()) } else { insert(s, figcraft_doc::CODE_TAB) };
+            return if shift { Ok(()) } else { insert(s, add_fig_doc::CODE_TAB) };
         }
         let (a, _) = range(&te);
         let start = line_start(&chars, a);
@@ -588,7 +588,7 @@ pub fn key(s: &mut Session, key: &str, shift: bool, word: bool, line: bool) -> R
                     } else if word {
                         word_left(&chars, a)
                     } else {
-                        figcraft_text::backspace_step(&t.characters, a)
+                        add_fig_text::backspace_step(&t.characters, a)
                     };
                     (from, a)
                 } else {
@@ -597,7 +597,7 @@ pub fn key(s: &mut Session, key: &str, shift: bool, word: bool, line: bool) -> R
                     } else if word {
                         word_right(&chars, a)
                     } else {
-                        figcraft_text::grapheme_step(&t.characters, a, true).min(n)
+                        add_fig_text::grapheme_step(&t.characters, a, true).min(n)
                     };
                     (a, to)
                 };
@@ -612,7 +612,7 @@ pub fn key(s: &mut Session, key: &str, shift: bool, word: bool, line: bool) -> R
     let layout = {
         let doc = s.doc()?;
         let node = doc.get(te.id)?;
-        figcraft_text::layout_node(node).map(|(l, _)| l)
+        add_fig_text::layout_node(node).map(|(l, _)| l)
     };
     let (a, b) = range(&te);
     // Without Shift, a selection collapses first: plain arrows stop at its edge, word/line moves
@@ -632,7 +632,7 @@ pub fn key(s: &mut Session, key: &str, shift: bool, word: bool, line: bool) -> R
         // Plain arrows move on screen through right-to-left runs, by char elsewhere.
         "Left" | "Right" => match layout.as_ref().and_then(|l| l.visual_step(cur, key == "Right")) {
             Some(i) => i.min(n),
-            None => figcraft_text::grapheme_step(&t.characters, cur, key == "Right").min(n),
+            None => add_fig_text::grapheme_step(&t.characters, cur, key == "Right").min(n),
         },
         "Home" if line => 0,
         "End" if line => n,
@@ -954,7 +954,7 @@ pub struct RichText {
     pub text: String,
     /// Styled runs as `(from, to, style)` char ranges of `text`. Each style carries its fills,
     /// the layer's own where the run had none, so the characters keep their colour elsewhere.
-    pub spans: Vec<(usize, usize, figcraft_doc::TextStyle)>,
+    pub spans: Vec<(usize, usize, add_fig_doc::TextStyle)>,
     /// The data of the images the runs' fills use, so they resolve in another file.
     pub images: BTreeMap<String, ImageData>,
 }
@@ -990,7 +990,7 @@ fn rich_text_of(doc: &Document, id: NodeId, a: usize, b: usize) -> Option<RichTe
     let t = n.kind.text()?;
     let b = b.min(t.char_count());
     let text: String = t.characters.chars().skip(a).take(b.saturating_sub(a)).collect();
-    let spans: Vec<(usize, usize, figcraft_doc::TextStyle)> = t
+    let spans: Vec<(usize, usize, add_fig_doc::TextStyle)> = t
         .spans()
         .into_iter()
         .filter(|(from, to, _)| *to > a && *from < b)
@@ -1002,7 +1002,7 @@ fn rich_text_of(doc: &Document, id: NodeId, a: usize, b: usize) -> Option<RichTe
         .collect();
     let mut images = BTreeMap::new();
     for paint in spans.iter().flat_map(|(_, _, style)| style.fills.iter().flatten()) {
-        if let figcraft_color::PaintKind::Image(img) = &paint.kind
+        if let add_fig_color::PaintKind::Image(img) = &paint.kind
             && let Some(d) = doc.images.get(&img.image)
         {
             images.insert(img.image.clone(), d.clone());
@@ -1023,7 +1023,7 @@ pub fn insert_rich(s: &mut Session, rich: &RichText) -> Result<()> {
     }
     let doc = s.doc()?;
     let layer_fills = s.ds()?.text_edit.as_ref().and_then(|te| doc.node(te.id)).map(|n| n.fills.clone());
-    let spans: Vec<(usize, usize, figcraft_doc::TextStyle)> = rich
+    let spans: Vec<(usize, usize, add_fig_doc::TextStyle)> = rich
         .spans
         .iter()
         .map(|(from, to, style)| {

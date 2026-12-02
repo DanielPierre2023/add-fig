@@ -4,9 +4,9 @@ use super::*;
 
 #[test]
 fn links_archives_and_junk() {
-    assert!(is_server_link("figcraft://join?host=h:1&file=f&token=t") && is_server_link(" WS://h:1/?file=f&token=t"));
+    assert!(is_server_link("add-fig://join?host=h:1&file=f&token=t") && is_server_link(" WS://h:1/?file=f&token=t"));
     assert!(!is_server_link("C:/kits/ui.figcraft") && !is_server_link("/srv/ws://x"));
-    assert_eq!(shown_path("figcraft://join?host=h:1&file=f&token=secret&x=1"), "figcraft://join?host=h:1&file=f&token=…&x=1");
+    assert_eq!(shown_path("add-fig://join?host=h:1&file=f&token=secret&x=1"), "add-fig://join?host=h:1&file=f&token=…&x=1");
     assert_eq!(shown_path("ws://h:1/?file=f&token=secret"), "ws://h:1/?file=f&token=…");
     assert_eq!(shown_path("/kits/token=ui.figcraft"), "/kits/token=ui.figcraft", "files are shown as they are");
 
@@ -18,7 +18,7 @@ fn links_archives_and_junk() {
     let back = read_archive(&archive(&lib).unwrap()).unwrap();
     assert_eq!(back.manifest, lib.manifest);
     assert!(read_archive(b"not a zip").is_err());
-    let plain = figcraft_format::save_bytes(&Document::new("x"), None).unwrap();
+    let plain = add_fig_format::save_bytes(&Document::new("x"), None).unwrap();
     assert!(read_archive(&plain).unwrap_err().contains("without a library"));
     // Without the app's networking, a team library is a clear error.
     assert!(

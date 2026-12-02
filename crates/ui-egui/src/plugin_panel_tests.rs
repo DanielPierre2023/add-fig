@@ -2,9 +2,9 @@
 //! reads, pressing its button calls the plugin back, closing it ends the plugin's session, and an
 //! open panel draws no frames while nothing changes.
 
+use add_fig_engine::Session;
 use base64::Engine as _;
 use egui::Pos2;
-use figcraft_engine::Session;
 use serde_json::{Value, json};
 
 use crate::colorpicker::PickerTarget;

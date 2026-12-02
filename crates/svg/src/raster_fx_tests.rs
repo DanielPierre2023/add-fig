@@ -2,8 +2,8 @@
 //! texture and progressive layer blur whole, background blur from what lies beneath; inner shadows
 //! over the fills and under the strokes. Every export stays valid SVG and is deterministic.
 
-use figcraft_color::{BlendMode, Color, Paint};
-use figcraft_doc::{Blur, BlurType, Document, Effect, EffectKind, NodeId, NodeKind, Noise, Shadow, StrokeAlign, Texture};
+use add_fig_color::{BlendMode, Color, Paint};
+use add_fig_doc::{Blur, BlurType, Document, Effect, EffectKind, NodeId, NodeKind, Noise, Shadow, StrokeAlign, Texture};
 
 use super::*;
 

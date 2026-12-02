@@ -19,7 +19,7 @@ pub const FIELD_H: f32 = 24.0;
 pub const PAD: f32 = 16.0;
 /// A section's right margin: 8. The panel's grid is `16 | 88 | 8 | 88 | 8 | 24 | 8`: a 240 pt
 /// panel, its content 16 in from the left and 8 from the right, two 88 pt columns, an 8 pt gutter
-/// between them and 8 + 24 + 8 for the buttons at a row's end. FigCraft's own: the columns are
+/// between them and 8 + 24 + 8 for the buttons at a row's end. ADD Fig's own: the columns are
 /// equal, and the buttons sit on the same 24 pt rhythm as the icon buttons the panel already has.
 pub const PAD_RIGHT: f32 = 8.0;
 /// Between the panel's grid columns.
@@ -298,11 +298,11 @@ fn cancel_retargeted_field_save(ui: &mut Ui, id: Id) {
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct SelectionSnapshot {
     pub(crate) doc_uid: Option<u64>,
-    pub(crate) selection: Vec<figcraft_doc::NodeId>,
+    pub(crate) selection: Vec<add_fig_doc::NodeId>,
     pub(crate) generation: u64,
 }
 
-pub(crate) fn update_selection_snapshot(ctx: &egui::Context, doc_uid: Option<u64>, selection: Vec<figcraft_doc::NodeId>) {
+pub(crate) fn update_selection_snapshot(ctx: &egui::Context, doc_uid: Option<u64>, selection: Vec<add_fig_doc::NodeId>) {
     let sel_id = egui::Id::unique("app_current_selection");
     let prev: Option<SelectionSnapshot> = ctx.data(|d| d.get_temp(sel_id));
     let generation = match prev {
@@ -1328,7 +1328,7 @@ pub fn paint_field(
     ui: &mut Ui,
     id: Id,
     opacity_id: Id,
-    paint: &figcraft_color::Paint,
+    paint: &add_fig_color::Paint,
     width: f32,
     content: impl FnOnce(&mut Ui, Rect),
 ) -> (Response, Option<FieldEdit>) {
@@ -1351,7 +1351,7 @@ pub fn paint_field(
 }
 
 /// A paint swatch (with checkerboard under transparent colours).
-pub fn swatch(ui: &mut Ui, paint: &figcraft_color::Paint, size: f32) -> Response {
+pub fn swatch(ui: &mut Ui, paint: &add_fig_color::Paint, size: f32) -> Response {
     swatch_named(ui, paint, size, tr("Color"))
 }
 
@@ -1405,7 +1405,7 @@ pub fn slider(
 
 /// [`swatch`] with the screen reader's name for the field it belongs to, so a panel's swatches
 /// are told apart from every other colour control (and from each other).
-pub fn swatch_named(ui: &mut Ui, paint: &figcraft_color::Paint, size: f32, label: &str) -> Response {
+pub fn swatch_named(ui: &mut Ui, paint: &add_fig_color::Paint, size: f32, label: &str) -> Response {
     let (rect, resp) = ui.allocate_exact_size(vec2(size, size), Sense::click());
     // The value is only spelled out while a screen reader reads the tree.
     let value = if a11y::active(&resp.ctx) { paint_name(paint) } else { String::new() };
@@ -1415,8 +1415,8 @@ pub fn swatch_named(ui: &mut Ui, paint: &figcraft_color::Paint, size: f32, label
 }
 
 /// A paint as a screen reader says it: "#FF0000", "#FF0000 50%", "Gradient", "Image", "Pattern".
-pub fn paint_name(paint: &figcraft_color::Paint) -> String {
-    use figcraft_color::PaintKind;
+pub fn paint_name(paint: &add_fig_color::Paint) -> String {
+    use add_fig_color::PaintKind;
     match &paint.kind {
         PaintKind::Solid { color } => {
             let hex = color.to_hex();
@@ -1429,9 +1429,9 @@ pub fn paint_name(paint: &figcraft_color::Paint) -> String {
     }
 }
 
-pub fn paint_swatch(painter: &egui::Painter, rect: Rect, paint: &figcraft_color::Paint) {
+pub fn paint_swatch(painter: &egui::Painter, rect: Rect, paint: &add_fig_color::Paint) {
     let t = Tokens::get(painter.ctx());
-    use figcraft_color::PaintKind;
+    use add_fig_color::PaintKind;
     let clip = painter.with_clip_rect(rect);
     checker(&clip, rect, rect.width() / 4.0);
     match &paint.kind {

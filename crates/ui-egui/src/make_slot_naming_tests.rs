@@ -2,10 +2,10 @@
 //! the Slot menu of a frame inside a component shows a name field with the frame's name selected;
 //! what is typed names the slot on Enter, and Escape makes nothing.
 
+use add_fig_doc::NodeId;
+use add_fig_engine::Session;
+use add_fig_engine::components::slot_name;
 use egui::Event;
-use figcraft_doc::NodeId;
-use figcraft_engine::Session;
-use figcraft_engine::components::slot_name;
 use serde_json::json;
 
 use crate::component_swap_default_tests::{centre, click, tree};

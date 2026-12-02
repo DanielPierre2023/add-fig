@@ -16,8 +16,8 @@
 
 use std::f64::consts::TAU;
 
-use figcraft_doc::{Document, NodeId, NodeKind};
-use figcraft_geom::{Affine, Point, Vec2};
+use add_fig_doc::{Document, NodeId, NodeKind};
+use add_fig_geom::{Affine, Point, Vec2};
 use serde::Serialize;
 
 /// One of an ellipse's arc handles.

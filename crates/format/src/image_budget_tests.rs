@@ -4,7 +4,7 @@
 
 use std::io::Write;
 
-use figcraft_doc::Document;
+use add_fig_doc::Document;
 
 use super::*;
 

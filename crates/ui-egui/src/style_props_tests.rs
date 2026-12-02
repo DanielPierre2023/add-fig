@@ -1,9 +1,9 @@
 //! Copying a layer's style with Cmd+Alt+C / Ctrl+Alt+C and pasting it onto other layers with
 //! Cmd+Alt+V / Ctrl+Alt+V: fills, strokes, corners, effects, opacity and blend mode.
 
+use add_fig_doc::{NodeId, NodeKind};
+use add_fig_engine::Session;
 use egui::{Event, Key, Modifiers};
-use figcraft_doc::{NodeId, NodeKind};
-use figcraft_engine::Session;
 use serde_json::json;
 
 use crate::layers_drag_tests::Ui;

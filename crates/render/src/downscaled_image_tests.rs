@@ -4,9 +4,9 @@
 
 use std::sync::Arc;
 
-use figcraft_color::{ImageScaleMode, Paint, PaintKind};
-use figcraft_doc::{Document, ImageData, NodeId, NodeKind};
-use figcraft_geom::Affine;
+use add_fig_color::{ImageScaleMode, Paint, PaintKind};
+use add_fig_doc::{Document, ImageData, NodeId, NodeKind};
+use add_fig_geom::Affine;
 
 use crate::{Options, Pixmap, View, encode_png, render_view};
 

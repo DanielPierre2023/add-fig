@@ -4,8 +4,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
+use add_fig_doc::{Collection, Comment, DevSnapshot, Document, ImageData, Style, Variable};
 use base64::Engine as _;
-use figcraft_doc::{Collection, Comment, DevSnapshot, Document, ImageData, Style, Variable};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest as _, Sha256};
@@ -254,7 +254,7 @@ struct ImageValue {
 /// couldn't probe (`image_data`).
 pub(crate) const MAX_IMAGE_SIDE: u32 = 65_535;
 
-/// Lowercase sha256 hex, the same form `figcraft_format::image_hash` produces.
+/// Lowercase sha256 hex, the same form `add_fig_format::image_hash` produces.
 fn sha256_hex(bytes: &[u8]) -> String {
     Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
 }
@@ -282,7 +282,7 @@ fn image_json(img: &ImageData) -> Result<Json, Error> {
 /// [`MAX_IMAGE_SIDE`], decoded bytes within [`ImageData::MAX_BYTES`] (what the importers read;
 /// the encoded length is capped before decoding so hostile text can't force a large
 /// allocation), and a key that claims a content hash ([`ImageData::claims_content_hash`]) must
-/// be exactly the lowercase sha256 of these bytes, the form `figcraft_format::image_hash`
+/// be exactly the lowercase sha256 of these bytes, the form `add_fig_format::image_hash`
 /// writes — a poisoned content-addressed store would show the wrong image everywhere at once
 /// (#1086). Other keys (the svg importer's FNV-128 keys, the REST importer's placeholders)
 /// claim no content address, so only the name and size rules apply to them.
@@ -328,13 +328,13 @@ fn validate_image_base64_within(key: &str, width: u32, height: u32, encoded: &st
 }
 
 /// Clamp oversized review settings in place (matches [`clamp_snapshot_design_review`]).
-pub(crate) fn clamp_design_review_config(config: &mut figcraft_doc::DesignReview) -> bool {
+pub(crate) fn clamp_design_review_config(config: &mut add_fig_doc::DesignReview) -> bool {
     if config.over_limits().is_empty() {
         return false;
     }
-    config.radii.truncate(figcraft_doc::MAX_RADII);
-    config.brand.truncate(figcraft_doc::MAX_BRAND_COLORS);
-    config.disabled.truncate(figcraft_doc::MAX_DISABLED);
+    config.radii.truncate(add_fig_doc::MAX_RADII);
+    config.brand.truncate(add_fig_doc::MAX_BRAND_COLORS);
+    config.disabled.truncate(add_fig_doc::MAX_DISABLED);
     true
 }
 
@@ -447,7 +447,7 @@ pub(crate) fn clamp_snapshot_design_review(changes: &mut Vec<Change>) -> bool {
     let mut clamped_any = false;
     for c in changes {
         if let Change::SetDoc { prop: DocProp::DesignReview, value } = c
-            && let Ok(mut clamped) = value.read::<figcraft_doc::DesignReview>("design review")
+            && let Ok(mut clamped) = value.read::<add_fig_doc::DesignReview>("design review")
             && clamp_design_review_config(&mut clamped)
             && let Ok(v) = Json::of(&clamped)
         {
@@ -469,7 +469,7 @@ pub(crate) fn apply_indexed(doc: &mut Document, change: &Change, index: &mut Ind
             // check to scan. An oversized value arrives only in an old snapshot, and the snapshot
             // path clamps it (`clamp_snapshot_design_review`).
             if *prop == DocProp::DesignReview {
-                let config: figcraft_doc::DesignReview = value.read("design review")?;
+                let config: add_fig_doc::DesignReview = value.read("design review")?;
                 if let Some((what, have, max)) = config.over_limits().first() {
                     return Err(Error::Invalid(format!("design review: {have} {what} pass the {max} limit `design.configure` keeps")));
                 }
@@ -521,7 +521,7 @@ pub(crate) fn apply_indexed(doc: &mut Document, change: &Change, index: &mut Ind
                 }
                 // An image a layer or style shows stays: removing it would let other bytes go
                 // under its key, swapping the picture that layer shows ([`image_for`]).
-                if figcraft_doc::used_images(doc).contains(k) {
+                if add_fig_doc::used_images(doc).contains(k) {
                     return Err(Error::Invalid(format!("image: {k} is still in use")));
                 }
                 doc.images.remove(k);

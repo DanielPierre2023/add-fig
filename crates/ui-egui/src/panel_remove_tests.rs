@@ -2,9 +2,9 @@
 //! adding a paint opens its colour picker beside the sidebar; outside presses dismiss it, while
 //! open effect and grid settings stay with their items and go when their item goes.
 
+use add_fig_doc::NodeId;
+use add_fig_engine::Session;
 use egui::{Event, Id, Pos2};
-use figcraft_doc::NodeId;
-use figcraft_engine::Session;
 use serde_json::json;
 
 use crate::colorpicker::PickerTarget;

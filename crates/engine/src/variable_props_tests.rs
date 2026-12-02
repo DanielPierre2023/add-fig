@@ -1,7 +1,7 @@
 //! Top-level paint variable props share `variable.bind` behaviour in one transaction (#1000).
 
-use figcraft_color::Color;
-use figcraft_doc::NodeId;
+use add_fig_color::Color;
+use add_fig_doc::NodeId;
 use serde_json::{Value, json};
 
 use crate::{Session, params::id_of};

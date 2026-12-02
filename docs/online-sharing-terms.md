@@ -1,18 +1,30 @@
-# Online sharing through the default server: terms and privacy
+# Online sharing: terms template for server operators
 
-> **Last updated:** 2026-10-13 · Applies to the public FigCraft collaboration server at
-> `collab.craftapps.dev`, which the app uses for **Share ▸ Online** unless you set another server
-> in Preferences. It does not apply to servers other people run, or to sharing on your local
-> network, which involves no server.
+> **ADD Fig ships without a default online-sharing server, and ADD Individual Solutions Ltd runs
+> none.** Share ▸ Online stays off until you enter a server in Preferences; what you share then
+> goes to that server, under the terms of whoever runs it. When the server sets
+> `operator_contact` and `terms_url` ([`server.md`](server.md)), the app shows them under Share ▸
+> Online ▸ About this server.
+>
+> The rest of this page is a **template** for people who run an [`add-fig-server`](server.md) open
+> to others, adapted from the terms of the original FigCraft public server. Replace every `<…>`
+> placeholder, check that the retention, limits and contact match your server's configuration,
+> and have it reviewed for your jurisdiction before you publish it. It is not legal advice.
 
-FigCraft works without this service. You only use it when you choose Share ▸ Online, join a file
-someone shared that way, or open Home ▸ Online. By doing so you agree to what follows. If you
-don't, don't use the default server: share on your local network, or run your own
-[`figcraft-server`](server.md).
+---
+
+> **Last updated:** `<date>` · Applies to the ADD Fig collaboration server at `<server address>`.
+> It does not apply to other servers, or to sharing on your local network, which involves no
+> server.
+
+You only use this service when you choose Share ▸ Online with this server in Preferences, join a
+file someone shared that way, or open Home ▸ Online. By doing so you agree to what follows. If you
+don't, don't use this server: share on your local network, or run your own
+[`add-fig-server`](server.md).
 
 ## Who runs it
 
-The FigCraft project operates the server. Contact: **hello@storyteller.ai** (questions, removal
+`<operator name>` operates the server. Contact: **`<contact address>`** (questions, removal
 requests, abuse reports).
 
 ## It is a preview, offered as is
@@ -27,8 +39,8 @@ any other damage from using it.
 
 - **The file you share:** its whole contents, including images, names and comments in it, and its
   name. It stays on the server after you stop sharing, until you remove it (Share ▸ Advanced ▸
-  Remove from server…, or Home ▸ Online) or until nobody has opened it for **30 days**, when the
-  server deletes it.
+  Remove from server…, or Home ▸ Online) or until nobody has opened it for **`<retention>`**, when
+  the server deletes it.
 - **Who is in a file:** the display name each person typed and their cursor and selection, only
   while they are connected. They are not kept afterwards.
 - **Share links, join codes and owner tokens:** kept only as hashes, to check them.
@@ -82,4 +94,4 @@ are no accounts, tell us the file's link or code so we can find it.
 ## Changes
 
 These terms can change; the date at the top shows when they last did. Continuing to use the
-default server after a change means you accept it.
+server after a change means you accept it.

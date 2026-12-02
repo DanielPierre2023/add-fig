@@ -23,7 +23,7 @@ impl Drop for Folder {
 }
 
 fn folder(name: &str) -> Folder {
-    let dir = std::env::temp_dir().join(format!("figcraft-reopen-{name}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("add-fig-reopen-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     Folder(dir)

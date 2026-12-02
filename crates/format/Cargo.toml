@@ -1,17 +1,17 @@
 [package]
-name = "figcraft-format"
+name = "add-fig-format"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "FigCraft native file format (.figcraft: zip of document.json + images), image import helpers, REST API file JSON import and .fig import"
+description = "ADD Fig native file format (.figcraft: zip of document.json + images), image import helpers, REST API file JSON import and .fig import"
 
 [lints]
 workspace = true
 
 [dependencies]
-figcraft-doc = { workspace = true }
-figcraft-pathops = { workspace = true }
-figcraft-layout = { workspace = true }
+add-fig-doc = { workspace = true }
+add-fig-pathops = { workspace = true }
+add-fig-layout = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 zip = { workspace = true }

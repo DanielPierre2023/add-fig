@@ -51,7 +51,7 @@ impl FigApp {
 
     pub fn save(&mut self) {
         // A branch tab saves its main file.
-        let tab = figcraft_engine::branches::file_tab(&self.session);
+        let tab = add_fig_engine::branches::file_tab(&self.session);
         // A path ending in .fig is never saved over silently: a .fig destination is an export copy.
         let native_path = self
             .session
@@ -87,7 +87,7 @@ impl FigApp {
             &["penpot", "svg", "png", "jpg", "jpeg", "webp", "gif", "tif", "tiff", "figcraft", "fig", "jam", "sketch"]
         };
         // Camera raw files place as the image they develop to.
-        let exts: Vec<&str> = exts.iter().chain(figcraft_format::raw::EXTENSIONS.iter()).copied().collect();
+        let exts: Vec<&str> = exts.iter().chain(add_fig_format::raw::EXTENSIONS.iter()).copied().collect();
         let title = if place { i18n::tr("Place image") } else { i18n::tr("Import") };
         self.pick_file(title, &exts, true, |app, file| {
             app.run_user("file.import", file);
@@ -242,7 +242,7 @@ impl FigApp {
         // The browser has no files to save to.
         let on = !cfg!(target_arch = "wasm32") && self.session.prefs.auto_save;
         let saving = &self.ui.auto_saving;
-        let due = |d: &&figcraft_engine::DocState| {
+        let due = |d: &&add_fig_engine::DocState| {
             d.path.as_deref().is_some_and(|p| d.images_lost_saving_to(p).is_none())
                 && d.branch_of.is_none()
                 && d.preview.is_none()
@@ -264,13 +264,13 @@ impl FigApp {
                 } else {
                     self.ui.auto_save_at = None;
                     let files: Vec<_> =
-                        self.session.docs.iter().filter(due).map(|d| (d.uid, figcraft_engine::cmd::file::FileSnapshot::of(d))).collect();
+                        self.session.docs.iter().filter(due).map(|d| (d.uid, add_fig_engine::cmd::file::FileSnapshot::of(d))).collect();
                     for (uid, file) in files {
                         let encode = move || {
                             let bytes = file.encode();
                             (file, bytes)
                         };
-                        match std::thread::Builder::new().name("figcraft-save".into()).stack_size(figcraft_render::RENDER_STACK).spawn(encode) {
+                        match std::thread::Builder::new().name("add-fig-save".into()).stack_size(add_fig_render::RENDER_STACK).spawn(encode) {
                             Ok(h) => self.ui.auto_saving.push((uid, h)),
                             Err(e) => {
                                 failed.get_or_insert(e.to_string());

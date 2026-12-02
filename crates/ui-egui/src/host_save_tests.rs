@@ -3,7 +3,7 @@
 
 use std::sync::{Arc, Mutex};
 
-use figcraft_engine::Session;
+use add_fig_engine::Session;
 use serde_json::json;
 
 use crate::{FigApp, Services};

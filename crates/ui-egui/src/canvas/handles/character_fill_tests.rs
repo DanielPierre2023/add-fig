@@ -2,9 +2,9 @@
 //! (#1856): they show and edit the characters' image, the one the Fill section and the colour
 //! picker show, not the layer's own fill at that index.
 
+use add_fig_color::{Color, ImageScaleMode, Paint, PaintKind};
+use add_fig_engine::Session;
 use base64::Engine as _;
-use figcraft_color::{Color, ImageScaleMode, Paint, PaintKind};
-use figcraft_engine::Session;
 use serde_json::json;
 
 use super::crop_target;

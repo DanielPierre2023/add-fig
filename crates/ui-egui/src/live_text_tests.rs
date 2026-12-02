@@ -2,10 +2,10 @@
 //! glyphs of the text, their name above it, the note when you type in the same layer, what
 //! `collab.peers` reports, and no frames while nothing moves.
 
+use add_fig_doc::NodeId;
+use add_fig_engine::add_fig_collab::EditingText;
+use add_fig_engine::live::{Event as LiveEvent, Presence, editing_hint};
 use egui::{Color32, Pos2, Shape};
-use figcraft_doc::NodeId;
-use figcraft_engine::figcraft_collab::EditingText;
-use figcraft_engine::live::{Event as LiveEvent, Presence, editing_hint};
 use serde_json::json;
 
 use crate::canvas::TextOnScreen;

@@ -13,8 +13,8 @@ mod fields;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use figcraft_doc::color::{Color, ColorProfile};
-use figcraft_doc::{
+use add_fig_doc::color::{Color, ColorProfile};
+use add_fig_doc::{
     AnnotationCategory, Ballots, BoardTimer, Comment, DesignReview, DevSnapshot, FileKind, ImagePreset, Libraries, Node, NodeId, VectorNetwork, Vote,
     VoteRecord,
 };
@@ -102,9 +102,9 @@ struct WireMeta {
     #[serde(default)]
     kind: FileKind,
     #[serde(default)]
-    styles: Vec<figcraft_doc::Style>,
+    styles: Vec<add_fig_doc::Style>,
     #[serde(default)]
-    variables: figcraft_doc::Variables,
+    variables: add_fig_doc::Variables,
     #[serde(default)]
     current_page: Option<NodeId>,
     #[serde(default)]

@@ -7,12 +7,12 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
-use figcraft_collab::message::{
+use add_fig_collab::message::{
     self, Access, Admin, AdminReply, ClientMsg, Detached, FileInfo, HostInfo, LibraryReply, LibraryReq, LinkInfo, NewLink, PluginReply, PluginReq,
     Presence, ServerMsg,
 };
-use figcraft_doc::{Document, NodeId};
-use figcraft_engine::live::{Event, NetReply, NetRequest, Shared, Status};
+use add_fig_doc::{Document, NodeId};
+use add_fig_engine::live::{Event, NetReply, NetRequest, Shared, Status};
 
 use crate::driver::{Driver, Socket};
 use crate::exchange::{self, Next};
@@ -116,10 +116,10 @@ fn failure(events: &[Event]) -> Option<&str> {
 fn welcome() -> ServerMsg {
     let mut doc = Document::new("Poster");
     doc.repair();
-    let mut server = figcraft_collab::Server::new(doc, TOKEN, figcraft_collab::Limits::default());
-    let ClientMsg::Hello(h) = figcraft_collab::Client::hello(FILE, TOKEN, "Ada", "") else { panic!("no hello") };
+    let mut server = add_fig_collab::Server::new(doc, TOKEN, add_fig_collab::Limits::default());
+    let ClientMsg::Hello(h) = add_fig_collab::Client::hello(FILE, TOKEN, "Ada", "") else { panic!("no hello") };
     let (_, outs) = server.join(h).unwrap();
-    outs.into_iter().find_map(|o| if let figcraft_collab::Outgoing::To(_, w @ ServerMsg::Welcome { .. }) = o { Some(w) } else { None }).unwrap()
+    outs.into_iter().find_map(|o| if let add_fig_collab::Outgoing::To(_, w @ ServerMsg::Welcome { .. }) = o { Some(w) } else { None }).unwrap()
 }
 
 /// The server makes the links and codes for others, each step checked.
@@ -333,7 +333,7 @@ fn background_requests_ask_about_hosting_and_sharing() {
     let create = Admin::CreateLink { file: FILE.into(), access: Access::View, label: String::new() };
     let (reply, _) = background(req(Some(create)), &[hosting(), admin(AdminReply::Link(new_link("v2", Access::View, TOKEN)))]);
     assert!(
-        matches!(reply, NetReply::Hosting(Ok((_, Some(AdminReply::Link(l))))) if l.token.starts_with("figcraft://join?") && l.token.contains(TOKEN))
+        matches!(reply, NetReply::Hosting(Ok((_, Some(AdminReply::Link(l))))) if l.token.starts_with("add-fig://join?") && l.token.contains(TOKEN))
     );
     // Stopping a share revokes its links, with the key when the address carries it.
     let stop =
@@ -359,7 +359,7 @@ fn directory(r: PluginReply) -> ServerMsg {
 }
 
 fn link() -> String {
-    format!("figcraft://join?host=127.0.0.1:47910&file={FILE}&token={TOKEN}")
+    format!("add-fig://join?host=127.0.0.1:47910&file={FILE}&token={TOKEN}")
 }
 
 /// The browser opens a team library, asks, and takes the answer; failures come back as answers.

@@ -1,9 +1,9 @@
 //! The Design panel's property row menus: a secondary click on a fill, stroke or effect row
 //! copies that one paint or effect, and on another layer's row pastes it there.
 
+use add_fig_doc::NodeId;
+use add_fig_engine::Session;
 use egui::{Event, Modifiers, PointerButton, Pos2};
-use figcraft_doc::NodeId;
-use figcraft_engine::Session;
 use serde_json::json;
 
 use crate::layers_drag_tests::Ui;

@@ -15,9 +15,9 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, OnceLock};
 
+use add_fig_color::{ColorProfile, ImageFilters, PaintKind};
+use add_fig_doc::{Document, ImageData, NodeId};
 use craft_image_codecs::{ChannelLayout, SampleType};
-use figcraft_color::{ColorProfile, ImageFilters, PaintKind};
-use figcraft_doc::{Document, ImageData, NodeId};
 use tiny_skia::Pixmap;
 
 /// Image, filters, colour profile and the largest side it was decoded at.
@@ -120,7 +120,7 @@ fn decode_in(bytes: &[u8], target: ColorProfile) -> Option<(Pixmap, bool)> {
 /// from their header, before any pixels are decoded), scaled down to at most `max_side` wide and
 /// tall.
 pub(crate) fn decode_within(bytes: &[u8], target: ColorProfile, max_side: u32, max_bytes: u64) -> Option<(Pixmap, bool)> {
-    if figcraft_format::jpeg::finer_than_first(bytes) {
+    if add_fig_format::jpeg::finer_than_first(bytes) {
         return None;
     }
     let opts = craft_image_codecs::DecodeOptions {

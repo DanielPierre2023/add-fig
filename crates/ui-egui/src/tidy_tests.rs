@@ -1,9 +1,9 @@
 //! The Design panel's Tidy up row follows the engine's rule (measured in Figma's web app on
 //! 2026-11-12): offered for three or more layers forming a row, a column or a full grid, greyed out otherwise.
 
+use add_fig_doc::NodeId;
+use add_fig_engine::Session;
 use egui::Context;
-use figcraft_doc::NodeId;
-use figcraft_engine::Session;
 use serde_json::json;
 
 use crate::{FigApp, NoServices};

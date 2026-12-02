@@ -1,61 +1,41 @@
-# FigCraft app icon
+# ADD Fig app icon
 
-A **chameleon**: an engraving portrait in profile with a curled tail, in the Crafting Apps'
-owl-template framing (full-bleed field, head and body filling the tile, body running off the edges).
+The ADD brand mark for ADD Fig, made by ADD Individual Solutions Ltd: the letters "ADD" in white
+over a gold bar, on a rounded navy tile, in the ADD brand colours (navy `#0504AA`, gold `#E8A731`
+fading to `#C48A18`), with the app's own label, **FIG**, in gold capitals under the bar so the ADD
+apps can be told apart in ADD Launcher. Every ADD app uses the same mark with its own label. It
+replaces FigCraft's chameleon icon, which is not part of this fork.
 
-## Palette
+The letters ("ADD" and the label) are outlines of glyphs from **Fraunces** ExtraBold (800),
+converted to paths so no font is embedded or needed at runtime. Fraunces is Copyright 2020 The
+Fraunces Project Authors (github.com/undercasetype/Fraunces) and licensed under the SIL Open Font
+License 1.1, which allows its glyphs to be used in artwork such as logos and icons. The icon itself
+is covered by the repository's MIT OR Apache-2.0 license; the ADD name and mark are ADD Individual
+Solutions Ltd's.
 
-Exactly three colours:
+## Label
 
-| Colour | Hex | Used for |
-|---|---|---|
-| Ink | `#0b0b0c` | line work and contours |
-| Paper | `#efe9dc` | the figure |
-| FigCraft green (app colour) | `#02da96` | the full-bleed field |
-
-## Geometry
-
-A 512-unit tile (`viewBox="0 0 512 512"`), rounded square with `rx=112`, no border. The macOS
-renders pad it onto Apple's 824/1024 icon grid; Windows and Linux use the tile edge to edge, with
-its rounded corners, like the other Crafting Apps.
-
-## Provenance
-
-The owner's original engraving-style drawing (1500 px, keyed to the palette), supplied for
-FigCraft and vectorised. The source
-image is not kept in this repo. License: see `LICENSE.txt`.
+The label is drawn from Fraunces ExtraBold outlines (overlaps removed with fontTools), cap height
+46 units, letter spacing 0.14 em, baseline at y = 374, fill `#E8A731`, centred on the glyphs'
+advance widths (a label whose advance width is over 300 units is scaled down to 300; FIG is not).
+The mark ("ADD" and the bar) is moved up 44 units so the whole group stays centred on the tile. At
+16–24 px a label is unreadable, so those sizes use the plain mark. The 128 px render is
+pixel-identical to ADD Launcher's copy (`crates/core/assets/app-icons/add-fig.png` in
+DanielPierre2023/craft-launcher).
 
 ## Files
 
-- `figcraft.svg`: canonical master (traced at 1500 px, the source's size).
-- `figcraft-small.svg`: lighter trace (traced at 1024 px); also the hicolor scalable icon.
-- `figcraft-<size>.png` (16–1024): renders on the macOS grid; `packaging/macos/package.sh` builds
-  the `.icns` from them.
-- `figcraft.ico`: Windows icon, 16–256 px, embedded in the `.exe` by `apps/figcraft/build.rs`.
-- `hicolor/<size>/apps/ai.storyteller.figcraft.png` (16–512) and `hicolor/scalable/...svg`:
-  Linux icon theme; the 256 px one is also the runtime window icon off macOS.
+- `add-fig.svg`: the master SVG with the FIG label (512 grid, corner radius 110), also the hicolor
+  scalable icon.
+- `add-fig-small.svg`: the plain ADD mark without a label, rendered for 16 px.
+- `add-fig-<size>.png` (16–1024): renders on Apple's icon grid (tile body 824 of 1024 px), used as
+  the window, Dock and in-app icons.
+- `hicolor/<size>/apps/com.addindividualsolutions.add-fig.png`: Linux theme icons, 16–512 px, full
+  tile.
+- `add-fig.ico`: the Windows icon, 16–256 px, full tile.
+- `add-fig-nightly*`: the Nightly channel's variant, the same mark on a darker navy tile
+  (`#02015C`): `add-fig-nightly-<size>.png`, `add-fig-nightly.png` (512 px, the Linux packages'
+  icon), `add-fig-nightly.ico`, `add-fig-nightly.icns`.
 
-## Regenerate
-
-Replace `figcraft.svg` (and `figcraft-small.svg`), then run `cargo xtask icon`. It needs `resvg`
-(`cargo install resvg`).
-
-## Nightly icons
-
-The Nightly build ships the same chameleon on a deeper field (`#019668`), so the two icons are
-told apart at 16 px without a badge, crescent or letter. Nothing is upscaled: `figcraft-1024.png`
-is the only input, each frame is an area average of it, and only the field's contribution to each
-pixel moves (ink, paper, shading and alpha are untouched).
-
-- `figcraft-nightly.png`: the 512 px frame the Linux packages use.
-- `figcraft-nightly-<size>.png` (16–1024): the frames; `packaging/macos/nightly.sh` copies the
-  committed `figcraft-nightly.icns` into the bundle instead of building one on the runner.
-- `figcraft-nightly.ico`: 32bpp DIB frames for 16–128 px and a PNG frame for 256; embedded in the
-  Nightly `.exe` by `apps/figcraft/build.rs`.
-- `figcraft-nightly.icns`: PNG slots for 16–1024, including the @2x ones.
-- `nightly-provenance.json`: the input and output hashes, the palette, the method and the
-  generator's own hash.
-
-Regenerate with `python3 packaging/nightly-icons.py` (no image tool needed); `--check` reports
-whether the committed files still match. `packaging/nightly-icon-tests.py` checks both containers,
-the PNG CRCs and the provenance record.
+All renders come from the two SVGs: `cargo xtask icon` runs `packaging/icons.sh` (librsvg's
+`rsvg-convert`).

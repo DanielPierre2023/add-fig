@@ -1,8 +1,8 @@
 //! PDF print options through the export commands: one-off exports, layers' own export settings
 //! (stored, edited, undone), the frames PDF, and bad values refused.
 
+use add_fig_doc::*;
 use base64::Engine as _;
-use figcraft_doc::*;
 use serde_json::{Value, json};
 
 use crate::Session;
