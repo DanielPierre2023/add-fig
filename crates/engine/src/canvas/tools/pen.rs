@@ -181,7 +181,7 @@ impl Session {
         let inv = pw.inverse();
         // Anchors and handles into the parent's space.
         let pts: Vec<(Point, Point, Point)> = pen.points.iter().map(|(p, i, o)| (inv * *p, inv * (*p + *i), inv * (*p + *o))).collect();
-        let mut path = figcraft_geom::BezPath::new();
+        let mut path = add_fig_geom::BezPath::new();
         for (k, (p, _, _)) in pts.iter().enumerate() {
             if k == 0 {
                 path.move_to(*p);
@@ -195,7 +195,7 @@ impl Session {
             path.curve_to(last.2, first.1, first.0);
             path.close_path();
         }
-        use figcraft_geom::Shape;
+        use add_fig_geom::Shape;
         let bb = path.bounding_box();
         path.apply_affine(Affine::translate((-bb.x0, -bb.y0)));
         let mut net = VectorNetwork::from_path(&path);
@@ -220,7 +220,7 @@ impl Session {
                 let id = doc.alloc_id();
                 let mut n = Node::new(id, NodeKind::Vector { network: VectorNetwork::default().into() }, "Vector", 0.0, 0.0);
                 n.fills.clear();
-                n.strokes = vec![figcraft_color::Paint::solid(figcraft_color::Color::BLACK)];
+                n.strokes = vec![add_fig_color::Paint::solid(add_fig_color::Color::BLACK)];
                 n.stroke.align = StrokeAlign::Center;
                 doc.insert(n, parent, None)?;
                 id
@@ -232,7 +232,7 @@ impl Session {
         n.height = bb.height();
         n.transform = Affine::translate((bb.x0, bb.y0));
         if pen.closed && n.fills.is_empty() {
-            n.fills = vec![figcraft_color::Paint::solid(figcraft_color::Color::DEFAULT_SHAPE)];
+            n.fills = vec![add_fig_color::Paint::solid(add_fig_color::Color::DEFAULT_SHAPE)];
         }
         ds.selection = vec![id];
         ds.revision += 1;
@@ -315,7 +315,7 @@ impl Session {
         }
         // Smooth: fit a curve through the samples, kept from shooting past them where the stroke
         // turns back or runs nearly straight (#1741).
-        let mut poly = figcraft_geom::BezPath::new();
+        let mut poly = add_fig_geom::BezPath::new();
         for (k, p) in points.iter().enumerate() {
             if k == 0 {
                 poly.move_to(*p);
@@ -323,7 +323,7 @@ impl Session {
                 poly.line_to(*p);
             }
         }
-        let fitted = figcraft_geom::simplify_path(&poly, 0.75);
+        let fitted = add_fig_geom::simplify_path(&poly, 0.75);
         let d = fitted.to_svg();
         if matches!(self.tool.tool, ToolId::Marker | ToolId::Highlighter) {
             return self.ink_finish(&d);
@@ -355,7 +355,7 @@ impl Session {
     /// The tip the ink cursor (`Cursor::Ink`) shows at page point `p` at `zoom` (screen pixels per page
     /// unit): the colour a stroke started there takes and its width on screen, or for the Eraser no
     /// colour and the width it reaches. `None` for the other tools.
-    pub fn ink_tip(&self, p: figcraft_geom::Point, zoom: f64) -> Option<(Option<figcraft_color::Color>, f64)> {
+    pub fn ink_tip(&self, p: add_fig_geom::Point, zoom: f64) -> Option<(Option<add_fig_color::Color>, f64)> {
         let tool = self.tool.tool;
         if tool == ToolId::Eraser {
             return Some((None, 2.0 * crate::board::ERASER_PX));
@@ -367,7 +367,7 @@ impl Session {
 
     /// The colour a Pencil stroke starting at `p` will have: the one chosen for it, else (it goes
     /// into the frame under `p`, else the page) white when that is dark (`pencil_color`).
-    pub(super) fn pencil_color_at(&self, p: figcraft_geom::Point) -> Result<figcraft_color::Color> {
+    pub(super) fn pencil_color_at(&self, p: add_fig_geom::Point) -> Result<add_fig_color::Color> {
         if let Some(c) = self.tool.pencil_ink.color {
             return Ok(c);
         }

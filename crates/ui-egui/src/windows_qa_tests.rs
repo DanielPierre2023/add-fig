@@ -2,9 +2,9 @@
 //! field keeps its value when the pointer lets go, typing on a field Tab reached edits it, and
 //! Escape closes a dialog without deselecting.
 
+use add_fig_doc::NodeId;
+use add_fig_engine::Session;
 use egui::{Event, Key, Modifiers, Pos2, Rect, vec2};
-use figcraft_doc::NodeId;
-use figcraft_engine::Session;
 use serde_json::json;
 
 use crate::a11y::focused_name;

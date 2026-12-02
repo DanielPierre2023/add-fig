@@ -1,0 +1,14 @@
+# Runs add-fig-backup.service every night (see that file).
+#   sudo systemctl enable --now add-fig-backup.timer
+#   systemctl list-timers add-fig-backup.timer
+
+[Unit]
+Description=Nightly backup of add-fig-server's data directory
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

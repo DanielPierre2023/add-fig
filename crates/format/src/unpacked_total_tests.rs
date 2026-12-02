@@ -5,7 +5,7 @@
 
 use std::io::Write;
 
-use figcraft_doc::Document;
+use add_fig_doc::Document;
 use sha2::Digest;
 
 use crate::{IMAGE_BUDGET, MAX_UNPACKED, load_limited, to_json};

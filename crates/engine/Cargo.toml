@@ -1,28 +1,28 @@
 [package]
-name = "figcraft-engine"
+name = "add-fig-engine"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "FigCraft engine: sessions, undo history, the command registry every surface (UI, CLI, control channel, MCP) dispatches through, pointer tools, components and the Figma menu catalog"
+description = "ADD Fig engine: sessions, undo history, the command registry every surface (UI, CLI, control channel, MCP) dispatches through, pointer tools, components and the Figma menu catalog"
 
 [lints]
 workspace = true
 
 [dependencies]
-figcraft-geom = { workspace = true }
-figcraft-color = { workspace = true }
-figcraft-doc = { workspace = true }
-figcraft-collab = { workspace = true }
-figcraft-layout = { workspace = true }
-figcraft-text = { workspace = true }
-figcraft-pathops = { workspace = true }
-figcraft-render = { workspace = true }
-figcraft-format = { workspace = true }
-figcraft-svg = { workspace = true }
-figcraft-pdf = { workspace = true }
-figcraft-vectordrawable = { workspace = true }
+add-fig-geom = { workspace = true }
+add-fig-color = { workspace = true }
+add-fig-doc = { workspace = true }
+add-fig-collab = { workspace = true }
+add-fig-layout = { workspace = true }
+add-fig-text = { workspace = true }
+add-fig-pathops = { workspace = true }
+add-fig-render = { workspace = true }
+add-fig-format = { workspace = true }
+add-fig-svg = { workspace = true }
+add-fig-pdf = { workspace = true }
+add-fig-vectordrawable = { workspace = true }
 craft-docpath = { workspace = true }
-figcraft-plugin = { workspace = true }
+add-fig-plugin = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }

@@ -3,8 +3,8 @@
 
 use std::sync::{Arc, Mutex};
 
+use add_fig_engine::Prefs;
 use egui::{Event, Key, Modifiers};
-use figcraft_engine::Prefs;
 
 use crate::Services;
 use crate::live_tests::{Harness, has_text, text_center};

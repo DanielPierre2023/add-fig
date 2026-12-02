@@ -1,0 +1,36 @@
+[package]
+name = "add-fig-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "ADD Fig command line: info, export, convert, render, scripted commands, MCP server, perf"
+
+[lib]
+name = "add_fig_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "add-fig-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+add-fig-engine = { workspace = true }
+add-fig-collab-net = { workspace = true }
+add-fig-doc = { workspace = true }
+add-fig-render = { workspace = true }
+add-fig-text = { workspace = true }
+add-fig-svg = { workspace = true }
+add-fig-format = { workspace = true }
+add-fig-mcp = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# 4.6 breaks Bash subcommand completion for hyphenated binary names (clap-rs/clap#6421).
+clap_complete = "~4.5.67"
+clap_mangen = "0.3"

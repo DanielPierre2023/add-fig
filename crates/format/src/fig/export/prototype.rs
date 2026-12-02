@@ -1,5 +1,5 @@
-use figcraft_doc::proto::{Expr, ExprOp, MAX_ACTION_DEPTH};
-use figcraft_doc::{VariableType, VariableValue};
+use add_fig_doc::proto::{Expr, ExprOp, MAX_ACTION_DEPTH};
+use add_fig_doc::{VariableType, VariableValue};
 
 use super::common::key_codes;
 use super::{

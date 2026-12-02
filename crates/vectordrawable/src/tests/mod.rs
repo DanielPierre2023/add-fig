@@ -7,8 +7,8 @@ mod shapes;
 mod strokes;
 mod xml_out;
 
-use figcraft_color::{Color, Paint};
-use figcraft_doc::{Document, NodeId, NodeKind};
+use add_fig_color::{Color, Paint};
+use add_fig_doc::{Document, NodeId, NodeKind};
 
 use crate::{Compat, VdExport, VdOptions, try_export};
 

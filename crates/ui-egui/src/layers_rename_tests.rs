@@ -2,9 +2,9 @@
 //! starts it, Tab / Shift+Tab commit and go on to the next / previous row (the selection stays),
 //! Enter commits and Escape cancels.
 
+use add_fig_doc::NodeId;
+use add_fig_engine::Session;
 use egui::{Event, Key, Modifiers};
-use figcraft_doc::NodeId;
-use figcraft_engine::Session;
 use serde_json::json;
 
 use crate::layers_drag_tests::Ui;

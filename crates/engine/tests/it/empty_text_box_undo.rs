@@ -1,4 +1,4 @@
-use figcraft_engine::{
+use add_fig_engine::{
     Session,
     doc::NodeKind,
     tools::{PointerEvent, PointerKind},

@@ -201,6 +201,9 @@ fn plural(code: &str, n: usize) -> Plural {
         "bs" if n % 10 == 1 && n % 100 != 11 => Plural::One,
         "bs" if (2..=4).contains(&(n % 10)) && !(12..=14).contains(&(n % 100)) => Plural::Few,
         "bs" => Plural::Other,
+        "ro" if n == 1 => Plural::One,
+        "ro" if n == 0 || (1..=19).contains(&(n % 100)) => Plural::Few,
+        "ro" => Plural::Other,
         "ja" | "ko" | "th" | "zh-Hans" | "zh-Hant" | "vi" => Plural::Other,
         "fr" | "pt-BR" if n <= 1 => Plural::One,
         _ if n == 1 => Plural::One,
@@ -211,6 +214,8 @@ fn plural(code: &str, n: usize) -> Plural {
 // CLDR's million-count "many" in French, Spanish and Portuguese still reads their existing
 // "other" wording. Czech supplies separate few forms; Russian and Polish supply few/many forms;
 // Bosnian takes Russian's one and few and reads "other" for the rest (CLDR has no "many" there).
+// Romanian: one for 1, few for 0 and for last two digits 1–19 ("19 straturi", "101 straturi"),
+// other from 20 on, with "de" before the noun ("20 de straturi").
 
 /// Whether count `n` takes the "one" form: 0 and 1 in French and Brazilian Portuguese, never in
 /// Japanese, Korean, Thai, Chinese and Vietnamese (no plural forms: always "other"), 1 elsewhere (CLDR's integer rules).

@@ -4,8 +4,8 @@
 
 use std::io::Cursor;
 
+use add_fig_doc::{NodeId, NodeKind};
 use base64::Engine as _;
-use figcraft_doc::{NodeId, NodeKind};
 use serde_json::{Value, json};
 
 use crate::{Session, params};

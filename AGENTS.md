@@ -63,7 +63,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## This repository
 <!-- craft-agents:end -->
 
-FigCraft is an open-source, pure-Rust (egui) design app (Figma-class): interface design, auto layout, components and variants, styles and variables, prototyping and inspection. It runs natively on macOS, Windows, Linux and FreeBSD, and in the browser via WASM.
+ADD Fig is an open-source, pure-Rust (egui) design app (Figma-class): interface design, auto layout, components and variants, styles and variables, prototyping and inspection. It runs natively on macOS, Windows, Linux and FreeBSD, and in the browser via WASM. It is ADD Individual Solutions Ltd's modified version of storytold/figcraft (see `NOTICE` and `tools/add-sync/README.md`); CI is `.github/workflows/build.yml`, which runs `cargo xtask ci` and builds the Windows release.
 
 ### Layout
 - `crates/*` by layer, enforced by `cargo xtask layers`: geom and color (L0), doc (L1), layout, text, pathops, plugin, collab (L2), render and format (L3), svg, pdf and vectordrawable (L4), engine (L5), ui-egui, mcp and collab-net (L6), then `apps/`. Nothing below L6 depends on egui, eframe, rfd or winit, so the UI crate is swappable.
@@ -76,10 +76,10 @@ FigCraft is an open-source, pure-Rust (egui) design app (Figma-class): interface
 For the crates you changed: `cargo fmt`, `cargo clippy -p <crate> --all-targets`, `cargo test -p <crate>`. Repository-wide steps when they apply: `cargo xtask layers`, `cargo xtask assets`, `cargo xtask wasm`, `cargo xtask parity`. `cargo xtask ci` runs them together.
 
 ### Paths and conventions
-- `unsafe`: none in the workspace; `Cargo.toml` sets `unsafe_code = "forbid"`. The plug-in SDK in `plugins/sdk` is outside the workspace and uses `unsafe` for the WebAssembly host calls. `figcraft_engine::guard` catches a panic at every engine entry point.
-- Attribution file: [`ATTRIBUTION.md`](ATTRIBUTION.md); `cargo xtask assets` fails on an unlisted file under `assets/`, `docs/brand/` or `docs/images/`. Licences: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`; `docs/brand/LICENSE-brand.txt` for the ArtCraft logos.
-- UI icons are drawn in code (`crates/ui-egui/src/icons.rs`). The app icon is `assets/app-icon/figcraft.svg` (`assets/app-icon/README.md`); `cargo xtask icon` renders the PNGs and `.ico`.
+- `unsafe`: none in the workspace; `Cargo.toml` sets `unsafe_code = "forbid"`. The plug-in SDK in `plugins/sdk` is outside the workspace and uses `unsafe` for the WebAssembly host calls. `add_fig_engine::guard` catches a panic at every engine entry point.
+- Attribution file: [`ATTRIBUTION.md`](ATTRIBUTION.md); `cargo xtask assets` fails on an unlisted file under `assets/` or `docs/images/`. Licences: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`. The ArtCraft brand files of the original FigCraft (`docs/brand/`) are not part of ADD Fig.
+- UI icons are drawn in code (`crates/ui-egui/src/icons.rs`). The app icon is the ADD brand mark, `assets/app-icon/add-fig.svg` (`assets/app-icon/README.md`); `cargo xtask icon` runs `packaging/icons.sh` to render the PNGs and `.ico`.
 - Fonts come from [storytold/craft-fonts](https://github.com/storytold/craft-fonts) through the optional `CRAFT_FONTS_DIR` build input (`.cargo/config.toml` points it at `../craft-fonts`; `crates/text/build.rs` embeds it). Without it, system fonts are scanned at runtime.
-- Run: `cargo run -p figcraft -- --control <port> [file]`; drive it with JSON lines (`engine.execute`, `ui.screenshot`). Headless: `figcraft-cli` (`info`, `export`, `run`, `commands`, `mcp`); start the agent server with `figcraft-cli mcp --automation-read-root DIR --automation-write-root DIR` (`docs/mcp.md`).
+- Run: `cargo run -p add-fig -- --control <port> [file]`; drive it with JSON lines (`engine.execute`, `ui.screenshot`). Headless: `add-fig-cli` (`info`, `export`, `run`, `commands`, `mcp`); start the agent server with `add-fig-cli mcp --automation-read-root DIR --automation-write-root DIR` (`docs/mcp.md`).
 - Contributor credits: `docs/contributors.md`.
 - `plan/` is an optional gitignored notebook.

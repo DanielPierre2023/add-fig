@@ -2,9 +2,9 @@
 //! headless: the Design panel offers Combine for two or more main components and Add variant for
 //! a lone one, and the canvas / layers context menu lists Combine only when it applies.
 
+use add_fig_doc::{NodeId, NodeKind};
+use add_fig_engine::Session;
 use egui::Pos2;
-use figcraft_doc::{NodeId, NodeKind};
-use figcraft_engine::Session;
 use serde_json::json;
 
 use crate::layers_drag_tests::Ui;

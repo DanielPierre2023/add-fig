@@ -4,8 +4,8 @@
 use crate::Session;
 use crate::components::tests::{ex, healthy, idv};
 use crate::components::*;
+use add_fig_doc::*;
 use base64::Engine as _;
-use figcraft_doc::*;
 use serde_json::{Value, json};
 
 fn at(x: f64, y: f64) -> Value {
@@ -76,7 +76,7 @@ fn rest_slot_content_survives_main_edits_moves_and_saving() {
     assert_eq!(slot_content(&s).1, want, "kept across syncs");
 
     // Saving and opening again keeps it.
-    let bytes = figcraft_format::save_bytes(s.doc().unwrap(), None).unwrap();
+    let bytes = add_fig_format::save_bytes(s.doc().unwrap(), None).unwrap();
     let data = base64::engine::general_purpose::STANDARD.encode(bytes);
     let mut again = Session::new();
     ex(&mut again, "file.open", json!({"data": data, "name": "slots.figcraft"}));

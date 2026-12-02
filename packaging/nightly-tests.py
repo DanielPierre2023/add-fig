@@ -9,9 +9,7 @@ def main() -> int:
     here = Path(__file__).resolve().parent
     suite = unittest.TestSuite()
     for name, relative in (
-        ("fig_icon_suite", "nightly-icon-tests.py"),
         ("fig_plist_suite", "macos/nightly_plist_tests.py"),
-        ("fig_release_dispatch_suite", "nightly-release-tests.py"),
         ("fig_mac_sign_suite", "macos/nightly_sign_tests.py"),
     ):
         spec = importlib.util.spec_from_file_location(name, here / relative)

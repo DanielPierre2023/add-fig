@@ -1,21 +1,21 @@
 [package]
-name = "figcraft-vectordrawable"
+name = "add-fig-vectordrawable"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "FigCraft Android Vector Drawable export (shapes, strokes, gradients, clips and vector masks as a <vector> XML drawable)"
+description = "ADD Fig Android Vector Drawable export (shapes, strokes, gradients, clips and vector masks as a <vector> XML drawable)"
 
 [lints]
 workspace = true
 
 [dependencies]
 craft-vectordrawable.workspace = true
-figcraft-geom = { workspace = true }
-figcraft-color = { workspace = true }
-figcraft-doc = { workspace = true }
-figcraft-text = { workspace = true }
-figcraft-render = { workspace = true }
-figcraft-pathops = { workspace = true }
+add-fig-geom = { workspace = true }
+add-fig-color = { workspace = true }
+add-fig-doc = { workspace = true }
+add-fig-text = { workspace = true }
+add-fig-render = { workspace = true }
+add-fig-pathops = { workspace = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]

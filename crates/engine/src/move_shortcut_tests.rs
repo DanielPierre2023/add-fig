@@ -2,8 +2,8 @@
 //! (#1571): the document must come out exactly as a full normalisation leaves it, for any set of
 //! layers moved, in the example files and during a drag.
 
-use figcraft_doc::{Document, NodeId};
-use figcraft_geom::kurbo::Affine;
+use add_fig_doc::{Document, NodeId};
+use add_fig_geom::kurbo::Affine;
 use serde_json::json;
 
 use crate::Session;

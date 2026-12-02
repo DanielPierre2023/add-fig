@@ -2,8 +2,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use figcraft_doc::{Document, Effect, ExportSetting, ImageData, LayoutGrid, Node, NodeId, NodeKind};
-use figcraft_geom::{Affine, Point};
+use add_fig_doc::{Document, Effect, ExportSetting, ImageData, LayoutGrid, Node, NodeId, NodeKind};
+use add_fig_geom::{Affine, Point};
 use serde_json::{Map, Value, json};
 
 use super::{CommandSpec, ok};
@@ -680,13 +680,13 @@ impl Duplicated {
             .sources
             .iter()
             .zip(&self.copies)
-            .any(|(s, c)| figcraft_geom::is_flipped(doc.world_transform(*s)) != figcraft_geom::is_flipped(doc.world_transform(*c)));
+            .any(|(s, c)| add_fig_geom::is_flipped(doc.world_transform(*s)) != add_fig_geom::is_flipped(doc.world_transform(*c)));
         let turns: Vec<f64> = self
             .sources
             .iter()
             .zip(&self.copies)
             .map(|(s, c)| {
-                let d = figcraft_geom::rotation_degrees(doc.world_transform(*c)) - figcraft_geom::rotation_degrees(doc.world_transform(*s));
+                let d = add_fig_geom::rotation_degrees(doc.world_transform(*c)) - add_fig_geom::rotation_degrees(doc.world_transform(*s));
                 let d = d.rem_euclid(360.0);
                 if d > 180.0 { d - 360.0 } else { d }
             })
@@ -736,7 +736,7 @@ impl Duplicated {
             let together: Vec<(f64, f64)> = pairs
                 .iter()
                 .map(|(ps, pc)| {
-                    let q = figcraft_geom::translation(figcraft_geom::rotate_about(Affine::translate(ps.to_vec2()), c, angle));
+                    let q = add_fig_geom::translation(add_fig_geom::rotate_about(Affine::translate(ps.to_vec2()), c, angle));
                     (pc.x - q.x, pc.y - q.y)
                 })
                 .collect();

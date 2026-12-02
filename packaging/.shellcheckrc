@@ -1,3 +1,3 @@
-# shellcheck config for the packaging scripts (CI: .github/workflows/packaging-lint.yml).
+# shellcheck config for the packaging scripts (upstream linted them in CI; ADD Fig's build.yml does not).
 source-path=SCRIPTDIR
 external-sources=true

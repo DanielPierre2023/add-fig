@@ -1,4 +1,4 @@
-use figcraft_engine::Session;
+use add_fig_engine::Session;
 use serde_json::json;
 
 fn scopes(session: &Session, variable: &str) -> Option<Vec<String>> {

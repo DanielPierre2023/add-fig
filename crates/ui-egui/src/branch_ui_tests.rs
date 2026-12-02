@@ -2,9 +2,9 @@
 //! branch with a conflict, keeps chosen sides while they still name a conflict, and closes with
 //! Escape.
 
+use add_fig_engine::Session;
+use add_fig_engine::branches::Side;
 use egui::{Key, pos2};
-use figcraft_engine::Session;
-use figcraft_engine::branches::Side;
 use serde_json::json;
 
 use crate::present_tests::{Ui, id};

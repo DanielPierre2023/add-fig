@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use figcraft_doc::{Collection, CollectionId, Document, Mode, ModeId, StyleKind, Variable, VariableId, VariableValue, Variables, trim_num};
+use add_fig_doc::{Collection, CollectionId, Document, Mode, ModeId, StyleKind, Variable, VariableId, VariableValue, Variables, trim_num};
 use serde_json::{Value, json};
 
 use super::CommandSpec;
@@ -18,14 +18,14 @@ pub fn specs() -> Vec<CommandSpec> {
         spec!(
             "variable.export",
             "Export variables",
-            "{collections? [ids or names; default every collection of this file, not library copies], format? (json (default): the local variables JSON that variable.import reads, colour calculations as the colour they show in each mode with other collections in their default modes | css: custom properties, the default mode on :root and each other mode on [data-<collection>=\"<mode>\"], colour calculations as the colour they show in that mode with other collections in their default modes; numbers in px unless layers or scopes use them as opacity or font weight | tailwind: a Tailwind CSS v4 stylesheet, the default mode as an @theme block named the way inspect.code's tailwind utilities read them: --color-*, --radius-*, --text-*, --spacing-*, --font-*, unique per file; each other mode as in css; colour calculations as the colour they show in that mode, other collections in their default modes) | dart: a Dart file for Flutter, a class of constants per collection and mode (Color, double, String, bool), aliases and colour calculations resolved), path? (write it there)}  → {text}, or {path} when written; the json format adds a top-level `textStyles` array (this file's text styles as style.list returns them, `bound` holding the ids `meta.variables` is keyed by), a FigCraft extension beside the REST-compatible `meta`",
+            "{collections? [ids or names; default every collection of this file, not library copies], format? (json (default): the local variables JSON that variable.import reads, colour calculations as the colour they show in each mode with other collections in their default modes | css: custom properties, the default mode on :root and each other mode on [data-<collection>=\"<mode>\"], colour calculations as the colour they show in that mode with other collections in their default modes; numbers in px unless layers or scopes use them as opacity or font weight | tailwind: a Tailwind CSS v4 stylesheet, the default mode as an @theme block named the way inspect.code's tailwind utilities read them: --color-*, --radius-*, --text-*, --spacing-*, --font-*, unique per file; each other mode as in css; colour calculations as the colour they show in that mode, other collections in their default modes) | dart: a Dart file for Flutter, a class of constants per collection and mode (Color, double, String, bool), aliases and colour calculations resolved), path? (write it there)}  → {text}, or {path} when written; the json format adds a top-level `textStyles` array (this file's text styles as style.list returns them, `bound` holding the ids `meta.variables` is keyed by), an ADD Fig extension beside the REST-compatible `meta`",
             false,
             export
         ),
         spec!(
             "variable.import",
             "Import variables",
-            "{variables (the local variables JSON, as variable.export writes it: an object, JSON text or a path to a regular file of at most 256 MiB; `variableCollections` and `variables` under `meta` or at the top level; a top-level `textStyles` array, a FigCraft extension, adds this file's text styles by name with their variable bindings re-pointed)}  collections join this file's collection of the same name (values by mode name; new modes and variables are added, a variable of another type is skipped), others are added  → {collections (added), variables (added), updated, styles {added, updated}, warnings (also when it holds no variables, or fewer than its collections list)}",
+            "{variables (the local variables JSON, as variable.export writes it: an object, JSON text or a path to a regular file of at most 256 MiB; `variableCollections` and `variables` under `meta` or at the top level; a top-level `textStyles` array, an ADD Fig extension, adds this file's text styles by name with their variable bindings re-pointed)}  collections join this file's collection of the same name (values by mode name; new modes and variables are added, a variable of another type is skipped), others are added  → {collections (added), variables (added), updated, styles {added, updated}, warnings (also when it holds no variables, or fewer than its collections list)}",
             true,
             import
         ),
@@ -45,7 +45,7 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let text = match string(p, "format").as_deref().unwrap_or("json") {
         "json" => {
-            let mut out = figcraft_format::rest::export_variables(&doc.variables, &colls);
+            let mut out = add_fig_format::rest::export_variables(&doc.variables, &colls);
             if let Value::Object(m) = &mut out {
                 m.insert("textStyles".into(), text_styles(doc));
             }
@@ -67,9 +67,9 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
 
 /// This file's own text styles as `style.list {type: "text"}` returns them (values and `bound`,
 /// the variable ids being those `meta.variables` is keyed by): the `textStyles` of the variables
-/// JSON, a FigCraft extension beside the REST-compatible `meta`.
+/// JSON, an ADD Fig extension beside the REST-compatible `meta`.
 fn text_styles(doc: &Document) -> Value {
-    let own = |st: &&figcraft_doc::Style| matches!(st.kind, StyleKind::Text { .. }) && !crate::library::is_remote_style(doc, &st.id);
+    let own = |st: &&add_fig_doc::Style| matches!(st.kind, StyleKind::Text { .. }) && !crate::library::is_remote_style(doc, &st.id);
     Value::Array(doc.styles.iter().filter(own).filter_map(|st| serde_json::to_value(st).ok()).collect())
 }
 
@@ -101,7 +101,7 @@ fn import_text_styles(doc: &mut Document, entries: &Value, ids: &BTreeMap<Variab
         };
         let description: String = e.get("description").and_then(Value::as_str).unwrap_or_default().chars().take(MAX_STYLE_DESCRIPTION).collect();
         let wanted = e.get("bound");
-        let bind = |doc: &Document, kind: &StyleKind, current: Option<&figcraft_doc::Style>| {
+        let bind = |doc: &Document, kind: &StyleKind, current: Option<&add_fig_doc::Style>| {
             text_style_bindings(&name, wanted, ids, doc, kind, current, warnings)
         };
         let id = e.get("id").and_then(Value::as_str);
@@ -135,7 +135,7 @@ fn text_style_bindings(
     ids: &BTreeMap<VariableId, VariableId>,
     doc: &Document,
     kind: &StyleKind,
-    current: Option<&figcraft_doc::Style>,
+    current: Option<&add_fig_doc::Style>,
     warnings: &mut Vec<String>,
 ) -> BTreeMap<String, VariableId> {
     let mut bound = BTreeMap::new();
@@ -333,7 +333,7 @@ fn dart_comment(text: &str) -> String {
 /// per variable. Aliases are resolved to their value in that mode (a variable of another
 /// collection in that collection's default mode), so each class stands alone.
 fn dart(vars: &Variables, colls: &[&Collection]) -> String {
-    let mut out = String::from("// Variables exported from FigCraft.\n\nimport 'dart:ui';\n");
+    let mut out = String::from("// Variables exported from ADD Fig.\n\nimport 'dart:ui';\n");
     let mut classes = BTreeSet::new();
     for c in colls {
         let base = dart_ident(&c.name, true);
@@ -364,7 +364,7 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "variable.import";
     let v =
         super::file::variables_param(cmd, p)?.ok_or_else(|| bad(cmd, "`variables` (the variables JSON: an object, JSON text or a path) required"))?;
-    let (src, mut warnings) = figcraft_format::rest::read_variables(&v).ok_or_else(|| bad(cmd, "not a variables JSON"))?;
+    let (src, mut warnings) = add_fig_format::rest::read_variables(&v).ok_or_else(|| bad(cmd, "not a variables JSON"))?;
     let doc = s.doc_mut()?;
     // Imported collection → (this file's collection, imported mode → its mode).
     let mut colls: BTreeMap<CollectionId, (CollectionId, BTreeMap<ModeId, ModeId>)> = BTreeMap::new();

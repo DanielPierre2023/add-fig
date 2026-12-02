@@ -6,10 +6,10 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
+use add_fig_doc::{Document, NodeId};
+use add_fig_engine::branches::{self, BranchState, Review, Side, SideChanges};
+use add_fig_engine::devcompare::ChangeKind;
 use egui::{Align2, CornerRadius, Id, Rect, Sense, Ui, pos2, vec2};
-use figcraft_doc::{Document, NodeId};
-use figcraft_engine::branches::{self, BranchState, Review, Side, SideChanges};
-use figcraft_engine::devcompare::ChangeKind;
 use serde_json::json;
 
 use crate::FigApp;

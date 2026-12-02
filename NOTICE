@@ -1,11 +1,21 @@
-FigCraft
-Copyright (c) 2026 ArtCraft Team and the FigCraft contributors.
+ADD Fig
+Copyright (c) 2026 ADD Individual Solutions Ltd (modifications).
+
+ADD Fig is a modified version of FigCraft (https://github.com/storytold/figcraft).
+FigCraft: Copyright (c) 2026 ArtCraft Team and the FigCraft contributors.
+Changes by ADD Individual Solutions Ltd: renamed the product and its programs, folders and
+identifiers to ADD Fig (the .figcraft document format, defined by the shared craft-libs format
+library, and the plug-in interface are unchanged); replaced the app icon with the ADD brand mark;
+removed the ArtCraft brand assets and community links; added a Romanian interface translation;
+replaced the build workflows.
+ADD Fig is not made or endorsed by the ArtCraft Team.
+
 Licensed under the MIT License or the Apache License, Version 2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE).
 
-The ArtCraft name, wordmark and logos in docs/brand/ are trademarks of the ArtCraft Team. They are
-not open source and are not covered by the license above; their terms are in
-docs/brand/LICENSE-brand.txt.
+The ADD app icon (assets/app-icon/add-fig.svg and its renders) draws its letters from Fraunces
+ExtraBold, Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces),
+SIL Open Font License 1.1, as outlines; no font file is bundled. See assets/app-icon/LICENSE.txt.
 
 Third-party material
 

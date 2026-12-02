@@ -3,9 +3,9 @@
 //! (or the Menu key) opens the context menu at the focused row or below the canvas selection and the menu takes the
 //! keyboard, and F8 draws a selection box the arrows move and size and Enter selects with.
 
+use add_fig_doc::NodeId;
+use add_fig_engine::Session;
 use egui::{Event, Key, Modifiers};
-use figcraft_doc::NodeId;
-use figcraft_engine::Session;
 use serde_json::json;
 
 use crate::a11y::{Region, focused_name};

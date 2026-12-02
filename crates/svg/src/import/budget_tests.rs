@@ -3,8 +3,8 @@
 
 use std::io::Write;
 
+use add_fig_doc::Document;
 use base64::Engine as _;
-use figcraft_doc::Document;
 
 use super::{import_svg, import_within};
 use craft_svg::tree::Limits;

@@ -66,7 +66,7 @@ pub struct Prefs {
     /// The desktop app starts on the Home screen instead of reopening the files open when it last
     /// quit.
     pub start_on_home: bool,
-    /// `figcraft://` invite links open this app (`collab.registerLinks`); `None`: on for installed
+    /// `add-fig://` invite links open this app (`collab.registerLinks`); `None`: on for installed
     /// builds, off for development builds.
     pub invite_links: Option<bool>,
     /// Installed plugins (Plugins menu), in menu order.
@@ -213,25 +213,25 @@ pub struct DefaultProps {
 #[derive(Clone, Debug, Default)]
 pub struct Clipboard {
     /// Copied subtrees: (root, nodes) in z-order.
-    pub nodes: Vec<(NodeId, Vec<figcraft_doc::Node>)>,
-    pub images: std::collections::BTreeMap<String, figcraft_doc::ImageData>,
+    pub nodes: Vec<(NodeId, Vec<add_fig_doc::Node>)>,
+    pub images: std::collections::BTreeMap<String, add_fig_doc::ImageData>,
     /// Copied properties (Copy properties / Paste properties).
     pub props: Option<Value>,
     /// The file the copied properties came from: their style and variable ids name its styles and
     /// variables, and in another file the same ids can name unrelated ones.
     pub props_source_doc: u64,
     /// A copied fill or stroke row (`fill.copy`, `stroke.copy`): whether it's a fill, and the paint.
-    pub paint: Option<(bool, figcraft_color::Paint)>,
+    pub paint: Option<(bool, add_fig_color::Paint)>,
     /// The stroke settings (`weight`, alignment, sides…) copied with a stroke's paint.
-    pub stroke: Option<figcraft_doc::StrokeProps>,
+    pub stroke: Option<add_fig_doc::StrokeProps>,
     /// The image data the copied paint names, carried so a paste into another file has it.
-    pub paint_images: std::collections::BTreeMap<String, figcraft_doc::ImageData>,
+    pub paint_images: std::collections::BTreeMap<String, add_fig_doc::ImageData>,
     /// The file the copied paint came from: a pattern's node id only means anything there.
     pub paint_source_doc: u64,
     /// A copied effect row (`effect.copy`).
-    pub effect: Option<figcraft_doc::Effect>,
+    pub effect: Option<add_fig_doc::Effect>,
     /// The page-space bounds of the copied selection.
-    pub bounds: Option<figcraft_geom::Rect>,
+    pub bounds: Option<add_fig_geom::Rect>,
     pub source_doc: u64,
     /// Copied component/set roots, excluding cuts and originals discarded by undo (ids are reused).
     pub copied_components: std::collections::BTreeSet<NodeId>,
