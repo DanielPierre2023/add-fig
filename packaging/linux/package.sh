@@ -107,7 +107,7 @@ if [[ "$HAS_CLI" = 1 && "$IS_NIGHTLY" = 0 ]]; then
   "$CLI_DOCS" "$WORK/cli-docs"
   install -Dm644 -t "$STAGE/usr/share/man/man1" "$WORK"/cli-docs/*.1
   install -Dm644 "$WORK/cli-docs/add-fig-cli.bash" "$STAGE/usr/share/bash-completion/completions/add-fig-cli"
-  install -Dm644 "$WORK/cli-docs/_add_fig-cli" "$STAGE/usr/share/zsh/site-functions/_add_fig-cli"
+  install -Dm644 "$WORK/cli-docs/_add-fig-cli" "$STAGE/usr/share/zsh/site-functions/_add-fig-cli"
   install -Dm644 "$WORK/cli-docs/add-fig-cli.fish" "$STAGE/usr/share/fish/vendor_completions.d/add-fig-cli.fish"
 fi
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"

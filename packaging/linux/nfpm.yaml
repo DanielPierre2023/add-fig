@@ -85,8 +85,8 @@ contents:
     type: tree
   # Debian's zsh reads vendor-completions, not /usr/share/zsh/site-functions as Fedora's and
   # openSUSE's do (its debian/rules sets --enable-additional-fpath). A Nightly has no completions.
-  - src: /usr/share/zsh/site-functions/_add_fig-cli #stable-cli
-    dst: /usr/share/zsh/vendor-completions/_add_fig-cli #stable-cli
+  - src: /usr/share/zsh/site-functions/_add-fig-cli #stable-cli
+    dst: /usr/share/zsh/vendor-completions/_add-fig-cli #stable-cli
     type: symlink #stable-cli
     packager: deb #stable-cli
 

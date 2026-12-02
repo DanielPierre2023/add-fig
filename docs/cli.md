@@ -61,8 +61,8 @@ The directory contains completions for five shells:
 | Bash | `add-fig-cli.bash` |
 | Elvish | `add-fig-cli.elv` |
 | Fish | `add-fig-cli.fish` |
-| PowerShell | `_add_fig-cli.ps1` |
-| Zsh | `_add_fig-cli` |
+| PowerShell | `_add-fig-cli.ps1` |
+| Zsh | `_add-fig-cli` |
 
 It also contains `add-fig-cli.1` and one man page per subcommand, including nested commands such
 as `add-fig-cli-plugin-publish.1`. For example, `man target/cli-docs/add-fig-cli-export.1` shows

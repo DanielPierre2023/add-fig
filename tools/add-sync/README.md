@@ -36,6 +36,8 @@ Files, plug-ins and other programs depend on these, or the shared craft-libs cra
 - the plug-in ABI: the wasm import module `"figcraft"`, the export `figcraft_run`, the SDK's
   `wasm_import_module = "figcraft"`, and the example plug-in ids `org.figcraft.*`;
 - the `("figcraft", "stroke")` stash written into exported `.fig` files;
+- the server's join-code key derivation string `b"figcraft join code\0"`, so a data folder written by
+  a FigCraft server stays readable by `add-fig-server`;
 - the find/replace test data in `crates/engine/src/tests.rs` (case-only replacement of "figcraft");
 - other storytold repositories (craft-fonts, egui and winit forks, corpora, craft-contrib) and links
   to numbered upstream issues;

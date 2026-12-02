@@ -338,6 +338,8 @@ fn clicking_an_avatar_follows_and_escape_stops() {
 #[test]
 fn share_popover_and_join_dialog() {
     let (mut h, _) = Harness::new();
+    // ADD Fig builds in no sharing server: online sharing needs one in Preferences.
+    h.app.session.execute("pref.publishServer", &json!({"url": "wss://share.example/"})).unwrap();
     let shapes = h.frames(3);
     let share = text_center(&shapes, "Share");
     h.click(share);

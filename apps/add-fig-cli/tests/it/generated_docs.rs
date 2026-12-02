@@ -40,7 +40,7 @@ fn completions_name_the_cli_its_subcommands_and_options() -> std::io::Result<()>
     let temp = tmp("completions")?;
     let dir = temp.path();
     generator::generate(dir)?;
-    for name in ["add-fig-cli.bash", "add-fig-cli.elv", "add-fig-cli.fish", "_add_fig-cli.ps1", "_add_fig-cli"] {
+    for name in ["add-fig-cli.bash", "add-fig-cli.elv", "add-fig-cli.fish", "_add-fig-cli.ps1", "_add-fig-cli"] {
         let text = fs::read_to_string(dir.join(name))?;
         for word in [
             "add-fig-cli",

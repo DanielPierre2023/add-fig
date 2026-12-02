@@ -99,7 +99,7 @@ if [[ "$DRY_RUN" = 1 ]]; then
   cat >"$BIN/examples/man-and-completions" <<'STUB'
 #!/bin/sh
 mkdir -p "$1"
-for f in add-fig-cli.bash _add_fig-cli add-fig-cli.fish add-fig-cli.elv _add_fig-cli.ps1 add-fig-cli.1 add-fig-cli-info.1; do
+for f in add-fig-cli.bash _add-fig-cli add-fig-cli.fish add-fig-cli.elv _add-fig-cli.ps1 add-fig-cli.1 add-fig-cli-info.1; do
   echo "dry-run stub" >"$1/$f"
 done
 STUB
@@ -141,9 +141,9 @@ if [[ "$HAS_CLI" = 1 ]]; then
     "$STAGE/share/zsh/site-functions" "$STAGE/share/fish/vendor_completions.d"
   install -m 644 "$WORK"/cli-docs/*.1 "$STAGE/man/man1/"
   install -m 644 "$WORK/cli-docs/add-fig-cli.bash" "$STAGE/share/bash-completion/completions/add-fig-cli"
-  install -m 644 "$WORK/cli-docs/_add_fig-cli" "$STAGE/share/zsh/site-functions/_add_fig-cli"
+  install -m 644 "$WORK/cli-docs/_add-fig-cli" "$STAGE/share/zsh/site-functions/_add-fig-cli"
   install -m 644 "$WORK/cli-docs/add-fig-cli.fish" "$STAGE/share/fish/vendor_completions.d/add-fig-cli.fish"
-  CLI_FILES=(man/man1/add-fig-cli.1 share/bash-completion/completions/add-fig-cli share/zsh/site-functions/_add_fig-cli
+  CLI_FILES=(man/man1/add-fig-cli.1 share/bash-completion/completions/add-fig-cli share/zsh/site-functions/_add-fig-cli
     share/fish/vendor_completions.d/add-fig-cli.fish)
 fi
 

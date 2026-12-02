@@ -48,6 +48,8 @@ impl LiveLink for Hosting {
 
 fn harness() -> (Harness, Queue) {
     let (mut h, _) = Harness::new();
+    // ADD Fig builds in no sharing server: online sharing needs one in Preferences.
+    h.app.session.execute("pref.publishServer", &json!({"url": "wss://share.example/"})).unwrap();
     let queue = Queue::default();
     h.app.session.live.install(Box::new(Hosting(queue.clone())));
     h.frames(3);
