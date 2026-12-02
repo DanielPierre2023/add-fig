@@ -44,3 +44,9 @@ egui's default fonts (compiled into the `egui`/`epaint` crates) keep their own l
 | Path | Contributor | Source | Licence | Review |
 |---|---|---|---|---|
 | `crates/ui-egui/locales/ar.toml` | @hussain-hz with OpenAI Codex (AI-assisted) | Original Arabic wording from FigCraft's English catalog and engine command labels; no proprietary localisation consulted | MIT OR Apache-2.0 | Draft; native-speaker review and maintainer approval pending |
+
+## Romanian interface catalog
+
+| Path | Contributor | Source | Licence | Review |
+|---|---|---|---|---|
+| `crates/ui-egui/locales/ro.toml` | ADD Individual Solutions Ltd; written with Claude (Anthropic) as an AI contributor | Written from the plain meaning of ADD Fig's English catalog and engine command labels; formal address (dumneavoastră), ș and ț with comma below | MIT OR Apache-2.0 | Not yet reviewed by a native speaker |

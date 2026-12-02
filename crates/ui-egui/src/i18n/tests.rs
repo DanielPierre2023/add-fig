@@ -805,3 +805,28 @@ fn the_language_preference_takes_language_codes() {
         assert!(s.execute("pref.language", &serde_json::json!({"language": bad})).is_err(), "{bad:?}");
     }
 }
+
+#[test]
+fn romanian_tags_and_integer_plurals() {
+    let code = |pref: &str, system: Option<&str>| LANGS[resolve(pref, system)].code;
+    for tag in ["ro", "ro-RO", "ro-MD", "ro_RO.UTF-8"] {
+        assert_eq!(code("system", Some(tag)), "ro", "{tag}");
+    }
+    let ro = LANGS.iter().position(|l| l.code == "ro").unwrap();
+    assert_eq!(LANGS[ro].name, "Română");
+    assert_eq!(plural("ro", 1), Plural::One);
+    for n in [0, 2, 19, 101, 119, 1_001] {
+        assert_eq!(plural("ro", n), Plural::Few, "{n}");
+    }
+    for n in [20, 99, 100, 120, 1_000_000] {
+        assert_eq!(plural("ro", n), Plural::Other, "{n}");
+    }
+    // The form from 20 on reads "de" before the counted noun in every counted string.
+    for (k, t) in LANGS[ro].ui {
+        if let Text::Plural(f) = t {
+            let other = forms(t).last().copied().unwrap_or_default();
+            assert!(other.contains(" de ") || other.starts_with("de "), "{k}: {other}");
+            assert!(f.few.is_some(), "{k}: Romanian needs its few form");
+        }
+    }
+}
