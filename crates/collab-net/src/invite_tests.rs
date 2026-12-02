@@ -63,7 +63,7 @@ fn an_automation_server_allowlist_matches_the_parsed_origin_and_path_prefix() {
     let allowed = vec!["wss://add-fig.example.com/team/".to_string()];
     let invite = |server: &str| Invite { server: Endpoint::parse(server).unwrap().0, ..invite() }.link();
 
-    assert!(net.automation_join_allowed(&invite("wss://ADD_FIG.example.com/team/live/"), &allowed));
+    assert!(net.automation_join_allowed(&invite("wss://ADD-FIG.example.com/team/live/"), &allowed));
     assert!(net.automation_join_allowed(&invite("wss://add-fig.example.com/team/"), &allowed));
     assert!(!net.automation_join_allowed(&invite("wss://add-fig.example.com/teams/"), &allowed));
     assert!(!net.automation_join_allowed(&invite("wss://add-fig.example.com/team/../outside/"), &allowed));
